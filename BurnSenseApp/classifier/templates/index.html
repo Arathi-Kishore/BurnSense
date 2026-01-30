@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BurnSense AI</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center">Skin Burn Classification System</h2>
+        <div class="card p-4 shadow-sm">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" name="image" class="form-control mb-3" required>
+                <button type="submit" class="btn btn-primary btn-block">Identify Burn Severity</button>
+            </form>
+
+            {% if result %}
+                <div class="mt-4 text-center">
+                    <h4>Result: <span class="text-danger">{{ result }}</span></h4>
+                    <img src="{{ image_url }}" width="300" class="img-thumbnail mt-2">
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
